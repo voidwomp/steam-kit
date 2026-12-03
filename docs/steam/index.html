@@ -14,6 +14,32 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <style>
+      @font-face {
+        font-family: "Motiva Sans";
+        font-style: normal;
+        font-weight: 300;
+        font-display: swap;
+        src: url("https://store.akamai.steamstatic.com/public/shared/fonts/MotivaSans-Light.ttf")
+          format("truetype");
+      }
+      @font-face {
+        font-family: "Motiva Sans";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("https://store.akamai.steamstatic.com/public/shared/fonts/MotivaSans-Regular.ttf")
+          format("truetype");
+      }
+      @font-face {
+        font-family: "Motiva Sans";
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url("https://store.akamai.steamstatic.com/public/shared/fonts/MotivaSans-Bold.ttf")
+          format("truetype");
+      }
+    </style>
     <link rel="stylesheet" href="../css/kit.css" />
   </head>
   <body>
@@ -90,11 +116,11 @@
             <div class="panel-head">
               <h3>Logo</h3>
               <div class="chips">
-                <span class="chip">Transparent</span>
+                <span class="chip accent">Transparent</span>
                 <span class="chip">PNG</span>
               </div>
             </div>
-            <div class="checker stage">
+            <div class="checker stage stage-logo">
               <img id="logo-img" alt="Game logo" />
             </div>
             <div class="panel-actions">
@@ -105,14 +131,32 @@
           <article class="panel info-panel">
             <div class="panel-head">
               <h3>Store info card</h3>
+              <div class="seg" id="info-style" role="tablist" aria-label="Info card style">
+                <button type="button" class="seg-btn active" data-style="custom">Custom</button>
+                <button type="button" class="seg-btn" data-style="steam">Steam</button>
+              </div>
             </div>
-            <div class="info-card" id="info-card">
+
+            <div class="info-card" id="info-card" data-style="custom">
               <img id="info-header" class="info-header" alt="" />
               <div class="info-body">
                 <p id="info-desc"></p>
                 <dl class="info-meta" id="info-meta"></dl>
               </div>
             </div>
+
+            <div class="steam-info-card" id="steam-info-card" data-style="steam" hidden>
+              <img id="steam-info-header" class="steam-info-header" alt="" />
+              <div class="steam-info-body">
+                <p id="steam-info-desc" class="steam-info-desc"></p>
+                <div class="steam-info-rows" id="steam-info-rows"></div>
+                <div class="steam-tags-wrap" id="steam-tags-wrap" hidden>
+                  <div class="steam-tags-label">Popular user-defined tags for this product:</div>
+                  <div class="steam-tags" id="steam-tags"></div>
+                </div>
+              </div>
+            </div>
+
             <div class="panel-actions">
               <button class="btn btn-soft" id="download-info" type="button">Download info card</button>
               <button class="btn btn-ghost" id="copy-info" type="button">Copy text</button>
@@ -122,8 +166,13 @@
           <article class="panel price-panel">
             <div class="panel-head">
               <h3>Price tag</h3>
+              <div class="seg" id="price-style" role="tablist" aria-label="Price tag style">
+                <button type="button" class="seg-btn active" data-style="custom">Custom</button>
+                <button type="button" class="seg-btn" data-style="steam">Steam</button>
+              </div>
             </div>
-            <div class="price-tag" id="price-tag">
+
+            <div class="price-tag" id="price-tag" data-style="custom">
               <div class="price-tag-logo">
                 <img id="price-logo" alt="" />
               </div>
@@ -133,9 +182,17 @@
                 <span class="price-was" id="price-was" hidden></span>
               </div>
             </div>
+
+            <div class="steam-price-wrap" id="steam-price-wrap" data-style="steam" hidden>
+              <div class="steam-buy" id="steam-buy">
+                <div class="steam-buy-price" id="steam-buy-price">—</div>
+                <button class="steam-buy-btn" type="button" tabindex="-1">Add to Cart</button>
+              </div>
+            </div>
+
             <div class="panel-actions">
               <button class="btn btn-soft" id="download-price" type="button">Download price tag</button>
-              <label class="check">
+              <label class="check" id="price-bg-label">
                 <input id="price-bg" type="checkbox" checked />
                 Background
               </label>

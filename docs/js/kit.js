@@ -17,11 +17,23 @@ const els = {
   infoDesc: document.getElementById("info-desc"),
   infoMeta: document.getElementById("info-meta"),
   infoCard: document.getElementById("info-card"),
+  infoStyle: document.getElementById("info-style"),
+  steamInfoCard: document.getElementById("steam-info-card"),
+  steamInfoHeader: document.getElementById("steam-info-header"),
+  steamInfoDesc: document.getElementById("steam-info-desc"),
+  steamInfoRows: document.getElementById("steam-info-rows"),
+  steamTagsWrap: document.getElementById("steam-tags-wrap"),
+  steamTags: document.getElementById("steam-tags"),
   priceLogo: document.getElementById("price-logo"),
   priceAmount: document.getElementById("price-amount"),
   priceWas: document.getElementById("price-was"),
   priceTag: document.getElementById("price-tag"),
+  priceStyle: document.getElementById("price-style"),
+  steamPriceWrap: document.getElementById("steam-price-wrap"),
+  steamBuy: document.getElementById("steam-buy"),
+  steamBuyPrice: document.getElementById("steam-buy-price"),
   priceBg: document.getElementById("price-bg"),
+  priceBgLabel: document.getElementById("price-bg-label"),
   coverImg: document.getElementById("cover-img"),
   caseCanvas: document.getElementById("case-canvas"),
   caseMode: document.getElementById("case-mode"),
@@ -52,6 +64,8 @@ const state = {
   coverUrl: "",
   logoUrl: "",
   caseMode: "front",
+  infoStyle: "custom",
+  priceStyle: "custom",
   coverImage: null,
   assets: [],
   viewerAsset: null,
@@ -309,14 +323,116 @@ function formatDate(raw) {
 }
 
 function reviewLabel(data) {
+  const all = data.steamkit_reviews?.all;
+  if (all?.score_desc) {
+    const count = all.total ? ` (${all.total.toLocaleString()})` : "";
+    return `${all.score_desc}${count}`;
+  }
   const rec = data.recommendations?.total;
   if (!rec) return "—";
   return `${rec.toLocaleString()} reviews`;
 }
 
+function steamReviewLine(summary) {
+  if (!summary?.score_desc) return "—";
+  const count = summary.total ? ` (${summary.total.toLocaleString()})` : "";
+  return { label: summary.score_desc, count, html: `${summary.score_desc}${count}` };
+}
+
 function priceText(data) {
-  if (data.is_free) return "Free";
+  if (data.is_free) return "Free To Play";
   return data.price_overview?.final_formatted || "N/A";
+}
+
+function collectSteamTags(data) {
+  const tags = [];
+  const seen = new Set();
+  const push = (value) => {
+    const text = String(value || "").trim();
+    if (!text || seen.has(text.toLowerCase())) return;
+    seen.add(text.toLowerCase());
+    tags.push(text);
+  };
+  for (const genre of data.genres || []) push(genre.description);
+  for (const cat of data.categories || []) push(cat.description);
+  return tags.slice(0, 5);
+}
+
+function setStyleToggle(groupEl, style) {
+  for (const btn of groupEl.querySelectorAll(".seg-btn")) {
+    btn.classList.toggle("active", btn.dataset.style === style);
+  }
+}
+
+function applyInfoStyle(style = state.infoStyle) {
+  state.infoStyle = style;
+  setStyleToggle(els.infoStyle, style);
+  els.infoCard.hidden = style !== "custom";
+  els.steamInfoCard.hidden = style !== "steam";
+}
+
+function applyPriceStyle(style = state.priceStyle) {
+  state.priceStyle = style;
+  setStyleToggle(els.priceStyle, style);
+  els.priceTag.hidden = style !== "custom";
+  els.steamPriceWrap.hidden = style !== "steam";
+  els.priceBgLabel.hidden = style !== "custom";
+}
+
+function renderSteamInfo(data, headerUrl) {
+  els.steamInfoHeader.src = headerUrl;
+  els.steamInfoDesc.textContent = stripHtml(data.short_description) || "No description.";
+
+  const recent = steamReviewLine(data.steamkit_reviews?.recent);
+  const all = steamReviewLine(data.steamkit_reviews?.all);
+  const developers = data.developers || [];
+  const publishers = data.publishers || [];
+
+  const row = (label, valueHtml) => `
+    <div class="steam-info-row">
+      <div class="label">${escapeHtml(label)}</div>
+      <div class="value">${valueHtml}</div>
+    </div>`;
+
+  const linkList = (items) =>
+    items.length
+      ? items
+          .map(
+            (name) =>
+              `<a class="linkish" href="https://store.steampowered.com/search/?developer=${encodeURIComponent(
+                name
+              )}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
+          )
+          .join(", ")
+      : "—";
+
+  const recentHtml =
+    recent === "—"
+      ? "—"
+      : `<span class="linkish">${escapeHtml(recent.label)}</span>${escapeHtml(recent.count)}`;
+  const allHtml =
+    all === "—"
+      ? "—"
+      : `<span class="linkish">${escapeHtml(all.label)}</span>${escapeHtml(all.count)}`;
+
+  els.steamInfoRows.innerHTML = [
+    row("Recent Reviews", recentHtml),
+    row("All Reviews", allHtml),
+    row("Release Date", escapeHtml(formatDate(data.release_date))),
+    row("Developer", linkList(developers)),
+    row("Publisher", linkList(publishers)),
+  ].join("");
+
+  const tags = collectSteamTags(data);
+  if (!tags.length) {
+    els.steamTagsWrap.hidden = true;
+    els.steamTags.innerHTML = "";
+    return;
+  }
+  els.steamTagsWrap.hidden = false;
+  els.steamTags.innerHTML =
+    tags.map((tag) => `<span class="steam-tag">${escapeHtml(tag)}</span>`).join("") +
+    `<span class="steam-tag plus">+</span>`;
 }
 
 function collectArt(appId, data) {
@@ -536,7 +652,10 @@ async function renderKit(appId, data) {
     els.logoImg.src = normalizeAssetUrl(data.header_image);
   };
 
-  els.infoHeader.src = normalizeAssetUrl(data.header_image || coverUrl);
+  const headerUrl = normalizeAssetUrl(
+    data.header_image || `${CDN}/${appId}/capsule_616x353.jpg` || coverUrl
+  );
+  els.infoHeader.src = headerUrl;
   els.infoDesc.textContent = stripHtml(data.short_description) || "No description.";
   els.infoMeta.innerHTML = `
     <div><dt>Reviews</dt><dd>${escapeHtml(reviewLabel(data))}</dd></div>
@@ -544,15 +663,20 @@ async function renderKit(appId, data) {
     <div><dt>Developer</dt><dd>${escapeHtml((data.developers || []).join(", ") || "—")}</dd></div>
     <div><dt>Publisher</dt><dd>${escapeHtml((data.publishers || []).join(", ") || "—")}</dd></div>
   `;
+  renderSteamInfo(data, headerUrl);
+  applyInfoStyle(state.infoStyle);
 
   els.priceLogo.src = logoUrl;
-  els.priceAmount.textContent = priceText(data);
+  const amount = priceText(data);
+  els.priceAmount.textContent = amount;
+  els.steamBuyPrice.textContent = amount;
   if (data.price_overview?.discount_percent > 0) {
     els.priceWas.hidden = false;
     els.priceWas.textContent = data.price_overview.initial_formatted || "";
   } else {
     els.priceWas.hidden = true;
   }
+  applyPriceStyle(state.priceStyle);
 
   els.coverImg.src = coverUrl;
   els.coverImg.onerror = () => {
@@ -684,7 +808,7 @@ async function downloadCasePng() {
   await downloadBlob(blob, `${slugify(els.gameTitle.textContent)}-case-${state.caseMode}.png`);
 }
 
-async function downloadPriceTag() {
+async function downloadCustomPriceTag() {
   const width = 1200;
   const height = 520;
   const canvas = document.createElement("canvas");
@@ -731,7 +855,57 @@ async function downloadPriceTag() {
   await downloadBlob(blob, `${slugify(els.gameTitle.textContent)}-price-tag.png`);
 }
 
-async function downloadInfoCard() {
+async function downloadSteamPriceTag() {
+  const price = els.steamBuyPrice.textContent || "—";
+  const padX = 24;
+  const height = 64;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  ctx.font = '400 28px "Motiva Sans", Arial, Helvetica, sans-serif';
+  const priceW = Math.ceil(ctx.measureText(price).width) + padX * 2;
+  const btnW = Math.ceil(ctx.measureText("Add to Cart").width) + padX * 2 + 8;
+  canvas.width = priceW + btnW;
+  canvas.height = height;
+
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, priceW, height);
+
+  const grd = ctx.createLinearGradient(0, 0, 0, height);
+  grd.addColorStop(0, "#a4d007");
+  grd.addColorStop(1, "#536904");
+  ctx.fillStyle = grd;
+  ctx.fillRect(priceW, 0, btnW, height);
+  ctx.strokeStyle = "#172407";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(priceW + 1, 1, btnW - 2, height - 2);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '400 28px "Motiva Sans", Arial, Helvetica, sans-serif';
+  ctx.textBaseline = "middle";
+  ctx.fillText(price, padX, height / 2 + 1);
+
+  ctx.fillStyle = "#d2e885";
+  ctx.shadowColor = "rgba(0,0,0,0.35)";
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetX = 1;
+  ctx.shadowOffsetY = 1;
+  ctx.fillText("Add to Cart", priceW + padX, height / 2 + 1);
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 0;
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  await downloadBlob(blob, `${slugify(els.gameTitle.textContent)}-steam-price-tag.png`);
+}
+
+async function downloadPriceTag() {
+  if (state.priceStyle === "steam") {
+    await downloadSteamPriceTag();
+    return;
+  }
+  await downloadCustomPriceTag();
+}
+
+async function downloadCustomInfoCard() {
   const width = 760;
   const height = 1100;
   const canvas = document.createElement("canvas");
@@ -781,6 +955,124 @@ async function downloadInfoCard() {
 
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
   await downloadBlob(blob, `${slugify(els.gameTitle.textContent)}-info-card.png`);
+}
+
+async function downloadSteamInfoCard() {
+  const data = state.current;
+  if (!data) return;
+
+  const width = 920;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  const font = '"Motiva Sans", Arial, Helvetica, sans-serif';
+
+  let header;
+  try {
+    header = await loadImage(els.steamInfoHeader.src);
+  } catch (err) {
+    showError(err.message || "Could not render Steam info card.");
+    return;
+  }
+
+  const headerH = Math.round(width * (215 / 460));
+  const desc = stripHtml(data.short_description) || "No description.";
+  const recent = steamReviewLine(data.steamkit_reviews?.recent);
+  const all = steamReviewLine(data.steamkit_reviews?.all);
+  const tags = collectSteamTags(data);
+
+  const rows = [
+    ["RECENT REVIEWS", recent === "—" ? "—" : `${recent.label}${recent.count}`],
+    ["ALL REVIEWS", all === "—" ? "—" : `${all.label}${all.count}`],
+    ["RELEASE DATE", formatDate(data.release_date)],
+    ["DEVELOPER", (data.developers || []).join(", ") || "—"],
+    ["PUBLISHER", (data.publishers || []).join(", ") || "—"],
+  ];
+
+  // Measure body height.
+  ctx.font = `300 26px ${font}`;
+  const descLines = measureWrap(ctx, desc, width - 56, 34);
+  let bodyH = 28 + descLines.length * 34 + 24 + rows.length * 30 + 18;
+  if (tags.length) bodyH += 56;
+  bodyH += 20;
+
+  canvas.width = width;
+  canvas.height = headerH + bodyH;
+
+  ctx.fillStyle = "#1b2838";
+  ctx.fillRect(0, 0, width, canvas.height);
+  ctx.drawImage(header, 0, 0, width, headerH);
+
+  let y = headerH + 34;
+  ctx.fillStyle = "#c6d4df";
+  ctx.font = `300 26px ${font}`;
+  y = wrapText(ctx, desc, 28, y, width - 56, 34) + 28;
+
+  for (const [label, value] of rows) {
+    ctx.fillStyle = "#8f98a0";
+    ctx.font = `400 18px ${font}`;
+    ctx.fillText(label, 28, y);
+    const isLink = label.includes("REVIEW") || label === "DEVELOPER" || label === "PUBLISHER";
+    if (isLink && value !== "—") {
+      const score = value.match(/^([^()]+)/)?.[1]?.trim() || value;
+      const rest = value.slice(score.length);
+      ctx.fillStyle = "#67c1f5";
+      ctx.font = `400 22px ${font}`;
+      ctx.fillText(score, 250, y);
+      ctx.fillStyle = "#acb2b8";
+      ctx.fillText(rest, 250 + ctx.measureText(score).width, y);
+    } else {
+      ctx.fillStyle = "#acb2b8";
+      ctx.font = `400 22px ${font}`;
+      ctx.fillText(value, 250, y);
+    }
+    y += 30;
+  }
+
+  if (tags.length) {
+    y += 10;
+    ctx.fillStyle = "#8f98a0";
+    ctx.font = `400 18px ${font}`;
+    ctx.fillText("Popular user-defined tags for this product:", 28, y);
+    y += 18;
+    let x = 28;
+    ctx.font = `400 18px ${font}`;
+    for (const tag of [...tags, "+"]) {
+      const tw = Math.ceil(ctx.measureText(tag).width) + 16;
+      ctx.fillStyle = "rgba(103, 193, 245, 0.2)";
+      ctx.fillRect(x, y, tw, 26);
+      ctx.fillStyle = "#67c1f5";
+      ctx.fillText(tag, x + 8, y + 18);
+      x += tw + 4;
+    }
+  }
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  await downloadBlob(blob, `${slugify(els.gameTitle.textContent)}-steam-info-card.png`);
+}
+
+function measureWrap(ctx, text, maxWidth, lineHeight) {
+  const words = String(text || "").split(/\s+/);
+  const lines = [];
+  let line = "";
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = test;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.length ? lines : [""];
+}
+
+async function downloadInfoCard() {
+  if (state.infoStyle === "steam") {
+    await downloadSteamInfoCard();
+    return;
+  }
+  await downloadCustomInfoCard();
 }
 
 function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -899,6 +1191,18 @@ els.caseMode.addEventListener("click", (event) => {
     el.classList.toggle("active", el === btn);
   }
   drawCase(state.caseMode);
+});
+
+els.infoStyle.addEventListener("click", (event) => {
+  const btn = event.target.closest(".seg-btn");
+  if (!btn) return;
+  applyInfoStyle(btn.dataset.style);
+});
+
+els.priceStyle.addEventListener("click", (event) => {
+  const btn = event.target.closest(".seg-btn");
+  if (!btn) return;
+  applyPriceStyle(btn.dataset.style);
 });
 
 els.downloadLogo.addEventListener("click", downloadLogo);
