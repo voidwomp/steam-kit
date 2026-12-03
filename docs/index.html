@@ -6,7 +6,7 @@
     <title>Steam Kit</title>
     <meta
       name="description"
-      content="Steam Kit — grab logos, covers, trailers, and store art from any Steam game."
+      content="Creator tools for Steam assets, reviews, chat overlays, achievements, and more."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,7 +20,7 @@
     <main class="page">
       <header class="brand">
         <div class="brand-mark" aria-hidden="true"></div>
-        <h1>Steam Kit <span class="count">1</span></h1>
+        <h1>Steam Kit <span class="count" id="tool-count">9</span></h1>
       </header>
 
       <label class="hub-search" for="tool-filter">
@@ -32,9 +32,9 @@
       </label>
 
       <section class="grid" id="tool-grid" aria-label="Tools">
-        <a class="tool-card" href="./steam/" data-name="steam kit assets">
+        <a class="tool-card" href="./steam/" data-name="steam kit assets logos covers trailers">
           <div class="preview">
-            <div class="preview-art" aria-hidden="true">
+            <div class="preview-art theme-steam" aria-hidden="true">
               <div class="stack">
                 <div class="bar wide"></div>
                 <div class="bar mid"></div>
@@ -58,8 +58,213 @@
               </svg>
             </h2>
             <p class="tool-desc">
-              Search any Steam game or paste a store link, then pull logos, covers, price tags,
-              trailers, and page art…
+              Pull logos, covers, price tags, trailers, and store page art from any Steam game.
+            </p>
+          </div>
+        </a>
+
+        <a class="tool-card" href="./review/" data-name="steam review generator">
+          <div class="preview">
+            <div class="preview-art theme-review" aria-hidden="true">
+              <div class="stack">
+                <div class="bar mid"></div>
+                <div class="bar wide"></div>
+                <div class="bar short"></div>
+              </div>
+            </div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 10h10v2H7zm0 4h7v2H7zM5 4h14a2 2 0 0 1 2 2v14l-4-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h2 class="tool-title">
+              Review Generator
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </h2>
+            <p class="tool-desc">
+              Fake Steam reviews with hours, thumbs, and helpful counts — ready for video B-roll.
+            </p>
+          </div>
+        </a>
+
+        <a class="tool-card" href="./comments/" data-name="youtube comment generator">
+          <div class="preview">
+            <div class="preview-art theme-comments" aria-hidden="true">
+              <div class="stack">
+                <div class="bar wide"></div>
+                <div class="bar mid"></div>
+                <div class="bar short"></div>
+              </div>
+            </div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3V4zm4 4v2h8V8H8zm0 4v2h5v-2H8z"/></svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h2 class="tool-title">
+              Comment Generator
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </h2>
+            <p class="tool-desc">
+              Build YouTube-style comments with likes, pinned badges, and creator hearts.
+            </p>
+          </div>
+        </a>
+
+        <a class="tool-card" href="./twitch/" data-name="fake twitch chat generator">
+          <div class="preview">
+            <div class="preview-art theme-twitch" aria-hidden="true">
+              <div class="stack">
+                <div class="bar short"></div>
+                <div class="bar mid"></div>
+                <div class="bar wide"></div>
+              </div>
+            </div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 2h14l4 4v11H16l-4 4v-4H4V2zm3 4v7h2V6H7zm5 0v7h2V6h-2z"/></svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h2 class="tool-title">
+              Twitch Chat
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </h2>
+            <p class="tool-desc">
+              Fake Twitch chat overlays with badges, colors, and live scroll for showcases.
+            </p>
+          </div>
+        </a>
+
+        <a class="tool-card" href="./achievements/" data-name="achievement unlock popup">
+          <div class="preview">
+            <div class="preview-art theme-achieve" aria-hidden="true">
+              <div class="stack">
+                <div class="bar mid"></div>
+                <div class="bar short"></div>
+              </div>
+              <div class="orb"></div>
+            </div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 3h8v3a4 4 0 0 1-4 4 4 4 0 0 1-4-4V3zm-3 3h2v1a5 5 0 0 0 3.5 4.77V14H7v3h10v-3h-3.5v-2.23A5 5 0 0 0 17 7V6h2v1a7 7 0 0 1-5 6.7V21H10v-7.3A7 7 0 0 1 5 7V6z"/></svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h2 class="tool-title">
+              Achievement Popup
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </h2>
+            <p class="tool-desc">
+              Steam-style achievement unlock toasts with rarity and custom text.
+            </p>
+          </div>
+        </a>
+
+        <a class="tool-card" href="./now-playing/" data-name="now playing overlay steam rich presence">
+          <div class="preview">
+            <div class="preview-art theme-playing" aria-hidden="true">
+              <div class="stack">
+                <div class="bar wide"></div>
+                <div class="bar short"></div>
+              </div>
+            </div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5zm-4 0h2v14H4V5zm15 0h2v14h-2V5z"/></svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h2 class="tool-title">
+              Now Playing
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </h2>
+            <p class="tool-desc">
+              “Now playing” / rich-presence bars for intros, shorts, and face-cam overlays.
+            </p>
+          </div>
+        </a>
+
+        <a class="tool-card" href="./lower-third/" data-name="lower third title card generator">
+          <div class="preview">
+            <div class="preview-art theme-lower" aria-hidden="true">
+              <div class="stack">
+                <div class="bar wide"></div>
+                <div class="bar mid"></div>
+              </div>
+            </div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h12v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h2 class="tool-title">
+              Lower Third
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </h2>
+            <p class="tool-desc">
+              Broadcast lower-thirds and title cards for guest names, games, and episode labels.
+            </p>
+          </div>
+        </a>
+
+        <a class="tool-card" href="./discord/" data-name="fake discord chat generator">
+          <div class="preview">
+            <div class="preview-art theme-discord" aria-hidden="true">
+              <div class="stack">
+                <div class="bar mid"></div>
+                <div class="bar wide"></div>
+                <div class="bar short"></div>
+              </div>
+            </div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 8h8v2H8V8zm0 4h5v2H8v-2zm10-9H6a2 2 0 0 0-2 2v14l4-3h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/></svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h2 class="tool-title">
+              Discord Chat
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </h2>
+            <p class="tool-desc">
+              Mock Discord message stacks with roles, timestamps, and reply vibes.
+            </p>
+          </div>
+        </a>
+
+        <a class="tool-card" href="./alerts/" data-name="steam notification toast alert generator">
+          <div class="preview">
+            <div class="preview-art theme-alerts" aria-hidden="true">
+              <div class="stack">
+                <div class="bar short"></div>
+                <div class="bar mid"></div>
+              </div>
+              <div class="orb"></div>
+            </div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 1 6 6v3.5l2 2.5H4l2-2.5V9a6 6 0 0 1 6-6zm-2 16h4a2 2 0 0 1-4 0z"/></svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h2 class="tool-title">
+              Steam Alerts
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </h2>
+            <p class="tool-desc">
+              Wishlist, friend, trade, and sale notification toasts for storytime edits.
             </p>
           </div>
         </a>

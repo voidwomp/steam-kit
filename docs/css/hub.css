@@ -156,9 +156,69 @@ a {
   animation: rise 0.55s ease both;
 }
 
-.tool-card:nth-child(1) { animation-delay: 0.08s; }
-.tool-card:nth-child(2) { animation-delay: 0.14s; }
-.tool-card:nth-child(3) { animation-delay: 0.2s; }
+.tool-card:nth-child(1) { animation-delay: 0.06s; }
+.tool-card:nth-child(2) { animation-delay: 0.1s; }
+.tool-card:nth-child(3) { animation-delay: 0.14s; }
+.tool-card:nth-child(4) { animation-delay: 0.18s; }
+.tool-card:nth-child(5) { animation-delay: 0.22s; }
+.tool-card:nth-child(6) { animation-delay: 0.26s; }
+.tool-card:nth-child(7) { animation-delay: 0.3s; }
+.tool-card:nth-child(8) { animation-delay: 0.34s; }
+.tool-card:nth-child(9) { animation-delay: 0.38s; }
+
+.preview-art.theme-steam {
+  background:
+    linear-gradient(145deg, rgba(255, 122, 24, 0.2), transparent 48%),
+    linear-gradient(320deg, #171a21, #2a475e 55%, #66c0f4);
+}
+
+.preview-art.theme-review {
+  background:
+    linear-gradient(145deg, rgba(102, 192, 244, 0.18), transparent 45%),
+    linear-gradient(320deg, #1b2838, #2a475e 60%, #67c1f5);
+}
+
+.preview-art.theme-comments {
+  background:
+    linear-gradient(145deg, rgba(255, 80, 80, 0.18), transparent 50%),
+    linear-gradient(320deg, #1a1a1a, #3f3f3f 55%, #ff4d4d);
+}
+
+.preview-art.theme-twitch {
+  background:
+    linear-gradient(145deg, rgba(145, 70, 255, 0.25), transparent 50%),
+    linear-gradient(320deg, #0e0e10, #2d1b4e 55%, #9146ff);
+}
+
+.preview-art.theme-achieve {
+  background:
+    linear-gradient(145deg, rgba(180, 228, 20, 0.18), transparent 50%),
+    linear-gradient(320deg, #1b2838, #3d4f63 50%, #c4e538);
+}
+
+.preview-art.theme-playing {
+  background:
+    linear-gradient(145deg, rgba(255, 122, 24, 0.2), transparent 50%),
+    linear-gradient(320deg, #171a22, #2b3344 55%, #ff7a18);
+}
+
+.preview-art.theme-lower {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 50%),
+    linear-gradient(320deg, #10131a, #243049 55%, #7aa2ff);
+}
+
+.preview-art.theme-discord {
+  background:
+    linear-gradient(145deg, rgba(88, 101, 242, 0.25), transparent 50%),
+    linear-gradient(320deg, #1e1f22, #313338 55%, #5865f2);
+}
+
+.preview-art.theme-alerts {
+  background:
+    linear-gradient(145deg, rgba(26, 159, 255, 0.2), transparent 50%),
+    linear-gradient(320deg, #0f1a24, #1b2838 55%, #1a9fff);
+}
 
 .tool-card:hover {
   transform: translateY(-4px);

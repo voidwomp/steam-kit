@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Twitch Chat — Steam Kit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tools.css" />
+    <style>
+      .twitch-chat {
+        width: min(100%, 420px);
+        min-height: 360px;
+        max-height: 520px;
+        overflow: auto;
+        background: rgba(14, 14, 16, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 12px;
+        font-family: Inter, Arial, sans-serif;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      }
+      .msg { margin: 0 0 8px; font-size: 14px; line-height: 1.35; color: #efeff1; word-break: break-word; }
+      .badge {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        padding: 1px 5px;
+        border-radius: 3px;
+        margin-right: 4px;
+        vertical-align: 1px;
+      }
+      .badge.mod { background: #00ad03; color: #fff; }
+      .badge.sub { background: #9146ff; color: #fff; }
+      .badge.vip { background: #e005b9; color: #fff; }
+      .user { font-weight: 700; margin-right: 4px; }
+      .msg-list { display: grid; gap: 8px; max-height: 180px; overflow: auto; padding: 8px; background: #0f131b; border-radius: 10px; border: 1px solid var(--border); }
+      .msg-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; font-size: 0.82rem; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          All tools
+        </a>
+        <div class="brand-inline"><span class="dot"></span> Steam Kit</div>
+      </div>
+      <header class="hero">
+        <h1>Fake Twitch chat</h1>
+        <p>Build chat overlays with badges and auto-scroll for showcase edits.</p>
+      </header>
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head"><h2>Controls</h2></div>
+          <div class="form-grid">
+            <div class="row-3">
+              <div class="field"><label for="user">Username</label><input id="user" value="pogchamp42" /></div>
+              <div class="field">
+                <label for="badge">Badge</label>
+                <select id="badge">
+                  <option value="">None</option>
+                  <option value="mod">Mod</option>
+                  <option value="sub" selected>Sub</option>
+                  <option value="vip">VIP</option>
+                </select>
+              </div>
+              <div class="field"><label for="color">Name color</label><input id="color" type="color" value="#9146ff" /></div>
+            </div>
+            <div class="field"><label for="message">Message</label><input id="message" value="WAIT HE ACTUALLY HIT THAT" /></div>
+            <div class="actions">
+              <button class="btn btn-soft" id="add" type="button">Add message</button>
+              <button class="btn btn-ghost" id="clear" type="button">Clear</button>
+              <button class="btn btn-ghost" id="demo" type="button">Fill demo</button>
+            </div>
+            <div class="msg-list" id="editor-list"></div>
+            <div class="check-row">
+              <label class="check"><input id="live" type="checkbox" /> Live scroll demo</label>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="download" type="button">Download PNG</button>
+              <button class="btn btn-ghost" id="copy" type="button">Copy chat text</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Preview</h2></div>
+          <div class="preview-shell">
+            <div class="twitch-chat" id="chat"></div>
+          </div>
+          <p class="hint">Transparent checker shows how the overlay will sit on footage.</p>
+        </section>
+      </div>
+    </main>
+    <script src="../js/tools-common.js"></script>
+    <script src="./tool.js"></script>
+  </body>
+</html>

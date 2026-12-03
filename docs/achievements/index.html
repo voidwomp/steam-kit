@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Achievement Popup — Steam Kit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tools.css" />
+    <style>
+      .achieve {
+        width: min(100%, 420px);
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 4px;
+        background: linear-gradient(180deg, #2a475e, #1b2838);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        font-family: Arial, Helvetica, sans-serif;
+        color: #fff;
+      }
+      .icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 4px;
+        background: radial-gradient(circle at 30% 30%, #c4e538, #4b6b12 70%);
+        display: grid;
+        place-items: center;
+        font-size: 28px;
+      }
+      .eyebrow { color: #acdbf5; font-size: 12px; margin-bottom: 4px; }
+      .title { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+      .desc { color: #c6d4df; font-size: 12px; }
+      .rare { margin-top: 6px; color: #8f98a0; font-size: 11px; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          All tools
+        </a>
+        <div class="brand-inline"><span class="dot"></span> Steam Kit</div>
+      </div>
+      <header class="hero">
+        <h1>Achievement popup</h1>
+        <p>Steam-style unlock toasts for bit edits, fail compilations, and challenge runs.</p>
+      </header>
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head"><h2>Controls</h2></div>
+          <div class="form-grid">
+            <div class="field"><label for="game">Game</label><input id="game" value="ELDEN RING" /></div>
+            <div class="field"><label for="title">Achievement</label><input id="title" value="Legend" /></div>
+            <div class="field"><label for="desc">Description</label><input id="desc" value="Defeat a boss while eating snacks." /></div>
+            <div class="row-2">
+              <div class="field"><label for="rare">Rarity %</label><input id="rare" type="number" min="0" max="100" step="0.1" value="3.2" /></div>
+              <div class="field"><label for="icon">Icon emoji</label><input id="icon" value="🏆" /></div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="download" type="button">Download PNG</button>
+              <button class="btn btn-ghost" id="copy" type="button">Copy text</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Preview</h2></div>
+          <div class="preview-shell">
+            <article class="achieve" id="card">
+              <div class="icon" id="icon-preview">🏆</div>
+              <div>
+                <div class="eyebrow">Achievement Unlocked</div>
+                <div class="title" id="title-preview">Legend</div>
+                <div class="desc" id="desc-preview">Defeat a boss while eating snacks.</div>
+                <div class="rare" id="rare-preview">3.2% of players have this achievement</div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="../js/tools-common.js"></script>
+    <script src="./tool.js"></script>
+  </body>
+</html>

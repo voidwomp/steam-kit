@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Discord Chat — Steam Kit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=gg+sans:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tools.css" />
+    <style>
+      .discord {
+        width: min(100%, 560px);
+        background: #313338;
+        border-radius: 12px;
+        padding: 16px;
+        font-family: "Segoe UI", Arial, sans-serif;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      }
+      .d-msg { display: grid; grid-template-columns: 44px 1fr; gap: 12px; margin-bottom: 14px; }
+      .d-avatar {
+        width: 40px; height: 40px; border-radius: 50%;
+        display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 14px;
+      }
+      .d-head { display: flex; gap: 8px; align-items: baseline; margin-bottom: 2px; }
+      .d-name { font-weight: 600; font-size: 15px; }
+      .d-time { color: #949ba4; font-size: 12px; }
+      .d-text { color: #dbdee1; font-size: 15px; line-height: 1.375; white-space: pre-wrap; }
+      .editor { display: grid; gap: 8px; max-height: 180px; overflow: auto; padding: 8px; background: #0f131b; border-radius: 10px; border: 1px solid var(--border); }
+      .editor-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: 0.82rem; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          All tools
+        </a>
+        <div class="brand-inline"><span class="dot"></span> Steam Kit</div>
+      </div>
+      <header class="hero">
+        <h1>Discord chat generator</h1>
+        <p>Fake Discord message stacks for community drama skits and collab intros.</p>
+      </header>
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head"><h2>Controls</h2></div>
+          <div class="form-grid">
+            <div class="row-2">
+              <div class="field"><label for="user">Username</label><input id="user" value="producerjay" /></div>
+              <div class="field"><label for="role">Role color</label><input id="role" type="color" value="#57f287" /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="time">Timestamp</label><input id="time" value="Today at 3:41 PM" /></div>
+              <div class="field"><label for="message">Message</label><input id="message" value="we're live in 5, drop the title card" /></div>
+            </div>
+            <div class="actions">
+              <button class="btn btn-soft" id="add" type="button">Add message</button>
+              <button class="btn btn-ghost" id="clear" type="button">Clear</button>
+              <button class="btn btn-ghost" id="demo" type="button">Fill demo</button>
+            </div>
+            <div class="editor" id="editor"></div>
+            <div class="actions">
+              <button class="btn btn-primary" id="download" type="button">Download PNG</button>
+              <button class="btn btn-ghost" id="copy" type="button">Copy text</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Preview</h2></div>
+          <div class="preview-shell solid">
+            <div class="discord" id="chat"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="../js/tools-common.js"></script>
+    <script src="./tool.js"></script>
+  </body>
+</html>

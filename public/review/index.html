@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Review Generator — Steam Kit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tools.css" />
+    <style>
+      .steam-review {
+        width: min(100%, 560px);
+        background: #1b2838;
+        color: #c6d4df;
+        font-family: Arial, Helvetica, sans-serif;
+        border-radius: 2px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+      .steam-review .top {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 12px;
+        padding: 14px;
+        background: rgba(0, 0, 0, 0.2);
+      }
+      .thumb {
+        width: 72px;
+        height: 72px;
+        border-radius: 2px;
+        display: grid;
+        place-items: center;
+        font-size: 34px;
+        font-weight: 700;
+      }
+      .thumb.up { background: #66c0f4; color: #1b2838; }
+      .thumb.down { background: #a34c25; color: #fff; }
+      .meta .verdict { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+      .meta .verdict.up { color: #66c0f4; }
+      .meta .verdict.down { color: #c35c2c; }
+      .meta .hours, .meta .date { color: #8f98a0; font-size: 12px; }
+      .body { padding: 14px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px 14px;
+        color: #8f98a0;
+        font-size: 12px;
+      }
+      .footer .user { color: #c6d4df; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          All tools
+        </a>
+        <div class="brand-inline"><span class="dot"></span> Steam Kit</div>
+      </div>
+      <header class="hero">
+        <h1>Steam review generator</h1>
+        <p>Craft a Steam-style review card for thumbnails, skits, and commentary B-roll.</p>
+      </header>
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head"><h2>Controls</h2></div>
+          <div class="form-grid">
+            <div class="row-2">
+              <div class="field">
+                <label for="username">Username</label>
+                <input id="username" value="TarnishedFan" />
+              </div>
+              <div class="field">
+                <label for="verdict">Verdict</label>
+                <select id="verdict">
+                  <option value="up" selected>Recommended</option>
+                  <option value="down">Not Recommended</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="hours">Hours played</label>
+                <input id="hours" type="number" min="0" step="0.1" value="248.6" />
+              </div>
+              <div class="field">
+                <label for="helpful">Helpful count</label>
+                <input id="helpful" type="number" min="0" value="1284" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="date">Posted</label>
+              <input id="date" value="Posted: 12 March" />
+            </div>
+            <div class="field">
+              <label for="review">Review text</label>
+              <textarea id="review">I have no idea what I'm doing and somehow I love it. 10/10 would die to a tree again.</textarea>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="download" type="button">Download PNG</button>
+              <button class="btn btn-ghost" id="copy" type="button">Copy text</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Preview</h2></div>
+          <div class="preview-shell solid" id="stage">
+            <article class="steam-review" id="card">
+              <div class="top">
+                <div class="thumb up" id="thumb">👍</div>
+                <div class="meta">
+                  <div class="verdict up" id="verdict-label">Recommended</div>
+                  <div class="hours" id="hours-label">248.6 hrs on record</div>
+                  <div class="date" id="date-label">Posted: 12 March</div>
+                </div>
+              </div>
+              <div class="body" id="body"></div>
+              <div class="footer">
+                <div><span class="user" id="user-label">TarnishedFan</span></div>
+                <div id="helpful-label">1,284 people found this review helpful</div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="../js/tools-common.js"></script>
+    <script src="./tool.js"></script>
+  </body>
+</html>

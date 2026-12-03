@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comment Generator — Steam Kit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tools.css" />
+    <style>
+      .yt-comment {
+        width: min(100%, 640px);
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 14px;
+        background: #0f0f0f;
+        color: #f1f1f1;
+        font-family: Roboto, Arial, sans-serif;
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: #fff;
+      }
+      .line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+      .name { font-size: 13px; font-weight: 500; color: #aaa; }
+      .time { font-size: 12px; color: #aaa; }
+      .badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: #717171;
+        color: #fff;
+      }
+      .badge.pinned { background: #3ea6ff; color: #0f0f0f; }
+      .text { font-size: 14px; line-height: 1.45; white-space: pre-wrap; margin-bottom: 10px; }
+      .meta { display: flex; gap: 14px; align-items: center; color: #aaa; font-size: 12px; }
+      .heart { color: #ff4e45; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          All tools
+        </a>
+        <div class="brand-inline"><span class="dot"></span> Steam Kit</div>
+      </div>
+      <header class="hero">
+        <h1>YouTube comment generator</h1>
+        <p>Mock comments for reaction videos, community posts, and thumbnail comps.</p>
+      </header>
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head"><h2>Controls</h2></div>
+          <div class="form-grid">
+            <div class="row-2">
+              <div class="field"><label for="channel">Channel</label><input id="channel" value="@lootgoblin" /></div>
+              <div class="field"><label for="time">Time ago</label><input id="time" value="2 hours ago" /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="likes">Likes</label><input id="likes" type="number" min="0" value="4821" /></div>
+              <div class="field"><label for="replies">Reply count</label><input id="replies" type="number" min="0" value="126" /></div>
+            </div>
+            <div class="field"><label for="comment">Comment</label><textarea id="comment">bro really said “one more run” and lost 6 hours. respect.</textarea></div>
+            <div class="check-row">
+              <label class="check"><input id="pinned" type="checkbox" checked /> Pinned</label>
+              <label class="check"><input id="hearted" type="checkbox" checked /> Creator heart</label>
+              <label class="check"><input id="verified" type="checkbox" /> Verified look</label>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="download" type="button">Download PNG</button>
+              <button class="btn btn-ghost" id="copy" type="button">Copy text</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Preview</h2></div>
+          <div class="preview-shell solid">
+            <article class="yt-comment" id="card">
+              <div class="avatar" id="avatar">LG</div>
+              <div>
+                <div class="line">
+                  <span class="badge pinned" id="pinned-badge">Pinned</span>
+                  <span class="name" id="name">@lootgoblin</span>
+                  <span class="time" id="time-label">2 hours ago</span>
+                </div>
+                <div class="text" id="text"></div>
+                <div class="meta">
+                  <span id="likes-label">4.8K</span>
+                  <span id="replies-label">126 replies</span>
+                  <span class="heart" id="heart">❤</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="../js/tools-common.js"></script>
+    <script src="./tool.js"></script>
+  </body>
+</html>

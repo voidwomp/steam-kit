@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steam Alerts — Steam Kit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/tools.css" />
+    <style>
+      .alert {
+        width: min(100%, 380px);
+        background: #1b2838;
+        border-radius: 3px;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .alert .top {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 12px;
+        background: #171a21;
+        color: #8f98a0;
+        font-size: 12px;
+      }
+      .alert .body { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 12px; }
+      .alert .icon {
+        width: 56px; height: 56px; border-radius: 3px;
+        display: grid; place-items: center; font-size: 26px;
+        background: #2a475e;
+      }
+      .alert .title { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+      .alert .text { color: #c6d4df; font-size: 12px; line-height: 1.35; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          All tools
+        </a>
+        <div class="brand-inline"><span class="dot"></span> Steam Kit</div>
+      </div>
+      <header class="hero">
+        <h1>Steam alert toasts</h1>
+        <p>Wishlist, friend, trade, and sale notifications for storytime edits.</p>
+      </header>
+      <div class="workspace">
+        <section class="panel">
+          <div class="panel-head"><h2>Controls</h2></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="type">Alert type</label>
+              <select id="type">
+                <option value="wishlist" selected>Added to Wishlist</option>
+                <option value="friend">Friend Online</option>
+                <option value="trade">Trade Offer</option>
+                <option value="sale">Sale Reminder</option>
+                <option value="invite">Game Invite</option>
+              </select>
+            </div>
+            <div class="field"><label for="title">Title</label><input id="title" value="Added to your wishlist" /></div>
+            <div class="field"><label for="text">Body</label><textarea id="text">Hades II has been added to your wishlist.</textarea></div>
+            <div class="field"><label for="source">Source label</label><input id="source" value="Steam" /></div>
+            <div class="actions">
+              <button class="btn btn-primary" id="download" type="button">Download PNG</button>
+              <button class="btn btn-ghost" id="copy" type="button">Copy text</button>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Preview</h2></div>
+          <div class="preview-shell">
+            <article class="alert" id="card">
+              <div class="top"><span id="source-preview">Steam</span><span>now</span></div>
+              <div class="body">
+                <div class="icon" id="icon-preview">⭐</div>
+                <div>
+                  <div class="title" id="title-preview">Added to your wishlist</div>
+                  <div class="text" id="text-preview">Hades II has been added to your wishlist.</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="../js/tools-common.js"></script>
+    <script src="./tool.js"></script>
+  </body>
+</html>
