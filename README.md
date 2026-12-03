@@ -2,6 +2,9 @@
 
 Dark-themed toolkit hub for grabbing Steam store assets.
 
+**Live demo:** https://voidwomp.github.io/steam-kit/  
+**Repo:** https://github.com/voidwomp/steam-kit
+
 **Steam Kit tool:** search any game (or paste a Steam store link), then pull:
 
 - Logo
