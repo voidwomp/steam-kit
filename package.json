@@ -1,0 +1,13 @@
+{
+  "name": "steam-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Steam Kit — grab logos, covers, trailers, and store art from any Steam game.",
+  "scripts": {
+    "dev": "wrangler pages dev public --compatibility-date=2024-11-12",
+    "deploy": "wrangler pages deploy public --project-name=steam-kit"
+  },
+  "devDependencies": {
+    "wrangler": "^3.91.0"
+  }
+}

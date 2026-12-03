@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steam Kit</title>
+    <meta
+      name="description"
+      content="Steam Kit — grab logos, covers, trailers, and store art from any Steam game."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/hub.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <h1>Steam Kit <span class="count">1</span></h1>
+      </header>
+
+      <label class="hub-search" for="tool-filter">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+        </svg>
+        <input id="tool-filter" type="search" placeholder="Search tools…" autocomplete="off" />
+      </label>
+
+      <section class="grid" id="tool-grid" aria-label="Tools">
+        <a class="tool-card" href="./steam/" data-name="steam kit assets">
+          <div class="preview">
+            <div class="preview-art" aria-hidden="true">
+              <div class="stack">
+                <div class="bar wide"></div>
+                <div class="bar mid"></div>
+                <div class="bar short"></div>
+              </div>
+              <div class="orb"></div>
+            </div>
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2a10 10 0 0 0-1.6 19.87l3.3-5.35a3.25 3.25 0 1 0-3.08-3.9L6.4 15.4A10 10 0 0 0 12 2zm5.35 9.9a1.75 1.75 0 1 1-1.75-1.75 1.75 1.75 0 0 1 1.75 1.75z"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="tool-body">
+            <h2 class="tool-title">
+              Steam Kit
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </h2>
+            <p class="tool-desc">
+              Search any Steam game or paste a store link, then pull logos, covers, price tags,
+              trailers, and page art…
+            </p>
+          </div>
+        </a>
+      </section>
+    </main>
+    <script src="./js/hub.js"></script>
+  </body>
+</html>
