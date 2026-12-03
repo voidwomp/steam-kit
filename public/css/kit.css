@@ -375,7 +375,19 @@ a {
 }
 
 .kit-main {
-  grid-template-columns: minmax(220px, 0.7fr) minmax(360px, 1.3fr);
+  grid-template-columns: minmax(300px, 460px) minmax(180px, 240px);
+  justify-content: start;
+}
+
+.info-panel {
+  width: 100%;
+  max-width: 460px;
+}
+
+.info-card,
+.steam-info-card {
+  width: 100%;
+  max-width: 460px;
 }
 
 .panel {
