@@ -335,7 +335,12 @@ a {
   display: block;
 }
 
-.results[hidden] {
+.results[hidden],
+.info-card[hidden],
+.steam-info-card[hidden],
+.price-tag[hidden],
+.steam-price-wrap[hidden],
+.check[hidden] {
   display: none !important;
 }
 
@@ -679,8 +684,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  min-height: 72px;
-  padding: 8px 0;
+  min-height: 56px;
+  padding: 4px 0;
 }
 
 .steam-buy {

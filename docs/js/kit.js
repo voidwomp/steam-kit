@@ -353,6 +353,7 @@ function collectSteamTags(data) {
     seen.add(text.toLowerCase());
     tags.push(text);
   };
+  for (const tag of data.steamkit_tags || []) push(tag);
   for (const genre of data.genres || []) push(genre.description);
   for (const cat of data.categories || []) push(cat.description);
   return tags.slice(0, 5);
@@ -385,6 +386,8 @@ function renderSteamInfo(data, headerUrl) {
 
   const recent = steamReviewLine(data.steamkit_reviews?.recent);
   const all = steamReviewLine(data.steamkit_reviews?.all);
+  const recentLabel = data.steamkit_reviews?.recent?.label || "Recent Reviews";
+  const allLabel = data.steamkit_reviews?.all?.label || "All Reviews";
   const developers = data.developers || [];
   const publishers = data.publishers || [];
 
@@ -394,12 +397,12 @@ function renderSteamInfo(data, headerUrl) {
       <div class="value">${valueHtml}</div>
     </div>`;
 
-  const linkList = (items) =>
+  const linkList = (items, kind) =>
     items.length
       ? items
           .map(
             (name) =>
-              `<a class="linkish" href="https://store.steampowered.com/search/?developer=${encodeURIComponent(
+              `<a class="linkish" href="https://store.steampowered.com/search/?${kind}=${encodeURIComponent(
                 name
               )}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
           )
@@ -416,11 +419,11 @@ function renderSteamInfo(data, headerUrl) {
       : `<span class="linkish">${escapeHtml(all.label)}</span>${escapeHtml(all.count)}`;
 
   els.steamInfoRows.innerHTML = [
-    row("Recent Reviews", recentHtml),
-    row("All Reviews", allHtml),
+    row(recentLabel, recentHtml),
+    row(allLabel, allHtml),
     row("Release Date", escapeHtml(formatDate(data.release_date))),
-    row("Developer", linkList(developers)),
-    row("Publisher", linkList(publishers)),
+    row("Developer", linkList(developers, "developer")),
+    row("Publisher", linkList(publishers, "publisher")),
   ].join("");
 
   const tags = collectSteamTags(data);
@@ -978,11 +981,13 @@ async function downloadSteamInfoCard() {
   const desc = stripHtml(data.short_description) || "No description.";
   const recent = steamReviewLine(data.steamkit_reviews?.recent);
   const all = steamReviewLine(data.steamkit_reviews?.all);
+  const recentLabel = (data.steamkit_reviews?.recent?.label || "Recent Reviews").toUpperCase();
+  const allLabel = (data.steamkit_reviews?.all?.label || "All Reviews").toUpperCase();
   const tags = collectSteamTags(data);
 
   const rows = [
-    ["RECENT REVIEWS", recent === "—" ? "—" : `${recent.label}${recent.count}`],
-    ["ALL REVIEWS", all === "—" ? "—" : `${all.label}${all.count}`],
+    [recentLabel, recent === "—" ? "—" : `${recent.label}${recent.count}`],
+    [allLabel, all === "—" ? "—" : `${all.label}${all.count}`],
     ["RELEASE DATE", formatDate(data.release_date)],
     ["DEVELOPER", (data.developers || []).join(", ") || "—"],
     ["PUBLISHER", (data.publishers || []).join(", ") || "—"],
