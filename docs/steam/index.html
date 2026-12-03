@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steam Kit — Asset Grabber</title>
+    <meta
+      name="description"
+      content="Search Steam or paste a store link and download logos, covers, trailers, and artwork."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/kit.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="topbar">
+        <a class="back" href="../">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          All tools
+        </a>
+        <div class="brand-inline"><span class="dot" aria-hidden="true"></span> Steam Kit</div>
+      </div>
+
+      <section class="search-panel">
+        <div class="search-row">
+          <label class="search-field" for="query">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+            </svg>
+            <input
+              id="query"
+              type="search"
+              placeholder="Search a game or paste a Steam store URL…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </label>
+          <button class="btn btn-primary" id="get-assets" type="button">Get assets</button>
+        </div>
+        <p class="hint">
+          Tip: paste links like
+          <code>store.steampowered.com/app/730</code>
+          or type a title to search.
+        </p>
+        <div class="suggestions" id="suggestions" role="listbox" aria-label="Search results"></div>
+      </section>
+
+      <div class="status" id="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="status-text">Fetching Steam assets…</span>
+      </div>
+      <div class="error" id="error" role="alert"></div>
+
+      <section class="results" id="results">
+        <div class="game-hero">
+          <article class="store-card">
+            <div class="store-cover">
+              <img id="cover-img" alt="Game cover" />
+            </div>
+            <div class="store-meta">
+              <h2 id="game-title">—</h2>
+              <p id="game-desc">—</p>
+              <div class="tags" id="game-tags"></div>
+            </div>
+          </article>
+          <div class="side-stack">
+            <article class="price-card">
+              <div class="label">Price tag</div>
+              <div class="amount" id="price-amount">—</div>
+              <div class="discount" id="price-discount" hidden></div>
+              <div class="label" id="price-sub"></div>
+            </article>
+            <article class="logo-card">
+              <img id="logo-img" alt="Game logo" />
+            </article>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="section-head">
+            <h3>Trailers</h3>
+          </div>
+          <div class="trailer-grid" id="trailers"></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h3>Page art</h3>
+          </div>
+          <div class="asset-grid" id="art-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h3 id="viewer-title">Asset</h3>
+          <div class="modal-actions">
+            <button class="btn btn-ghost btn-download" id="viewer-download" type="button">
+              Download
+            </button>
+            <button class="btn btn-ghost" id="viewer-close" type="button">Close</button>
+          </div>
+        </div>
+        <div class="modal-body" id="viewer-body"></div>
+      </div>
+    </div>
+
+    <script src="../js/kit.js" type="module"></script>
+  </body>
+</html>
