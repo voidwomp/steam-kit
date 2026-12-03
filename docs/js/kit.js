@@ -131,31 +131,26 @@ function filenameFromUrl(url, fallback) {
   return fallback;
 }
 
-function proxyCandidates(target) {
-  const list = [
-    `https://corsproxy.io/?${encodeURIComponent(target)}`,
-    `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-  ];
-  if (!location.hostname.endsWith("github.io")) {
-    list.unshift(`/api/proxy?url=${encodeURIComponent(target)}`);
+// Cloudflare Pages hosts the Steam proxy Functions. Same-origin on *.pages.dev / localhost;
+// GitHub Pages falls back to this production API so typeahead keeps working.
+const CF_API = "https://steam-kit.pages.dev";
+
+function apiOrigin() {
+  const host = location.hostname;
+  if (host === "localhost" || host === "127.0.0.1" || host.endsWith(".pages.dev")) {
+    return "";
   }
-  return list;
+  return CF_API;
 }
 
-async function fetchJsonFast(target, { signal, timeoutMs = 4500 } = {}) {
-  const urls = [];
+function apiUrl(path) {
+  return `${apiOrigin()}${path}`;
+}
 
-  // Prefer same-origin Cloudflare Functions when available.
-  if (!location.hostname.endsWith("github.io")) {
-    const storeSearch = target.match(/store\.steampowered\.com\/api\/storesearch\/?\?(.*)$/i);
-    const appDetails = target.match(/store\.steampowered\.com\/api\/appdetails\?(.*)$/i);
-    const community = target.match(/steamcommunity\.com\/actions\/SearchApps\/(.+)$/i);
-    if (storeSearch) urls.push(`/api/search?${storeSearch[1]}`);
-    if (appDetails) urls.push(`/api/app?${appDetails[1]}`);
-    if (community || storeSearch || appDetails) urls.push(`/api/proxy?url=${encodeURIComponent(target)}`);
-  }
-
-  urls.push(...proxyCandidates(target));
+async function fetchJsonFast(targetPath, { signal, timeoutMs = 6000 } = {}) {
+  const urls = [apiUrl(targetPath)];
+  // If we're already on the CF host, also try relative just in case.
+  if (apiOrigin() && !urls.includes(targetPath)) urls.push(targetPath);
 
   return await new Promise((resolve, reject) => {
     let settled = false;
@@ -197,29 +192,17 @@ async function fetchJsonFast(target, { signal, timeoutMs = 4500 } = {}) {
 }
 
 async function searchGames(term, signal) {
-  const key = term.toLowerCase();
+  const key = `${term.toLowerCase()}:${els.currency.value || "US"}`;
   if (state.cache.has(key)) return state.cache.get(key);
 
-  // Fast community endpoint first (via proxy race).
-  const communityUrl = `https://steamcommunity.com/actions/SearchApps/${encodeURIComponent(term)}`;
-  try {
-    const community = await fetchJsonFast(communityUrl, { signal, timeoutMs: 2500 });
-    if (Array.isArray(community) && community.length) {
-      const items = community.slice(0, 8).map((item) => ({
-        id: String(item.appid),
-        name: item.name,
-        tiny_image: normalizeAssetUrl(item.logo || item.icon || ""),
-      }));
-      state.cache.set(key, items);
-      return items;
-    }
-  } catch {
-    /* storesearch fallback */
-  }
-
   const cc = els.currency.value || "US";
-  const storeUrl = `https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(term)}&l=english&cc=${cc}`;
-  const data = await fetchJsonFast(storeUrl, { signal, timeoutMs: 4500 });
+  const data = await fetchJsonFast(
+    `/api/search?term=${encodeURIComponent(term)}&cc=${encodeURIComponent(cc)}`,
+    { signal, timeoutMs: 5000 }
+  );
+  if (data?.error && !Array.isArray(data.items)) {
+    throw new Error(data.error);
+  }
   const items = (Array.isArray(data.items) ? data.items : []).slice(0, 8).map((item) => ({
     id: String(item.id),
     name: item.name,
@@ -233,8 +216,10 @@ async function getAppDetails(appId) {
   const cc = els.currency.value || "US";
   const cacheKey = `${appId}:${cc}`;
   if (state.appCache.has(cacheKey)) return state.appCache.get(cacheKey);
-  const url = `https://store.steampowered.com/api/appdetails?appids=${encodeURIComponent(appId)}&l=english&cc=${cc}`;
-  const data = await fetchJsonFast(url, { timeoutMs: 7000 });
+  const data = await fetchJsonFast(
+    `/api/app?appids=${encodeURIComponent(appId)}&cc=${encodeURIComponent(cc)}`,
+    { timeoutMs: 8000 }
+  );
   const entry = data?.[appId];
   if (!entry?.success || !entry.data) {
     throw new Error("Game not found on Steam. Check the App ID or link.");
@@ -267,8 +252,8 @@ async function downloadBlob(blob, filename) {
 async function downloadUrl(url, filename) {
   const safeUrl = normalizeAssetUrl(url);
   const attempts = [
-    `/api/download?url=${encodeURIComponent(safeUrl)}&filename=${encodeURIComponent(filename)}`,
-    ...proxyCandidates(safeUrl),
+    apiUrl(`/api/download?url=${encodeURIComponent(safeUrl)}&filename=${encodeURIComponent(filename)}`),
+    apiUrl(`/api/proxy?url=${encodeURIComponent(safeUrl)}`),
     safeUrl,
   ];
 
