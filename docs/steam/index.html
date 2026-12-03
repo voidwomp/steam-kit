@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Steam Kit — Asset Grabber</title>
+    <title>Steam Kit — Editing Kit</title>
     <meta
       name="description"
-      content="Search Steam or paste a store link and download logos, covers, trailers, and artwork."
+      content="Search Steam instantly and download logos, covers, case mockups, price tags, store cards, and trailers."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,75 +28,158 @@
         <div class="brand-inline"><span class="dot" aria-hidden="true"></span> Steam Kit</div>
       </div>
 
+      <header class="hero">
+        <h1>Find a game. Get the editing kit.</h1>
+        <p>
+          Logo, cover art and case mockup, the store info card, and trailers — ready to drop into
+          your timeline.
+        </p>
+      </header>
+
       <section class="search-panel">
         <div class="search-row">
-          <label class="search-field" for="query">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
-            </svg>
-            <input
-              id="query"
-              type="search"
-              placeholder="Search a game or paste a Steam store URL…"
-              autocomplete="off"
-              spellcheck="false"
-            />
-          </label>
+          <div class="search-wrap">
+            <label class="search-field" for="query">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+              </svg>
+              <input
+                id="query"
+                type="search"
+                placeholder="Search a game or paste a Steam store URL…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <span class="search-pulse" id="search-pulse" hidden></span>
+            </label>
+            <div class="suggestions" id="suggestions" role="listbox" aria-label="Search results"></div>
+          </div>
+          <select id="currency" class="currency" aria-label="Store currency">
+            <option value="US">US $</option>
+            <option value="GB">UK £</option>
+            <option value="EU">EU €</option>
+            <option value="CA">CA $</option>
+            <option value="AU">AU $</option>
+            <option value="JP">JP ¥</option>
+            <option value="BR">BR R$</option>
+          </select>
           <button class="btn btn-primary" id="get-assets" type="button">Get assets</button>
         </div>
-        <p class="hint">
-          Tip: paste links like
-          <code>store.steampowered.com/app/730</code>
-          or type a title to search.
-        </p>
-        <div class="suggestions" id="suggestions" role="listbox" aria-label="Search results"></div>
       </section>
 
       <div class="status" id="status" aria-live="polite">
         <span class="spinner" aria-hidden="true"></span>
-        <span id="status-text">Fetching Steam assets…</span>
+        <span id="status-text">Building editing kit…</span>
       </div>
       <div class="error" id="error" role="alert"></div>
 
-      <section class="results" id="results">
-        <div class="game-hero">
-          <article class="store-card">
-            <div class="store-cover">
-              <img id="cover-img" alt="Game cover" />
-            </div>
-            <div class="store-meta">
-              <h2 id="game-title">—</h2>
-              <p id="game-desc">—</p>
-              <div class="tags" id="game-tags"></div>
-            </div>
-          </article>
-          <div class="side-stack">
-            <article class="price-card">
-              <div class="label">Price tag</div>
-              <div class="amount" id="price-amount">—</div>
-              <div class="discount" id="price-discount" hidden></div>
-              <div class="label" id="price-sub"></div>
-            </article>
-            <article class="logo-card">
-              <img id="logo-img" alt="Game logo" />
-            </article>
-          </div>
+      <section class="results" id="results" hidden>
+        <div class="results-head">
+          <h2 id="game-title">—</h2>
+          <a id="steam-link" class="steam-link" href="#" target="_blank" rel="noopener noreferrer">
+            Open on Steam
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
         </div>
 
-        <section class="section">
-          <div class="section-head">
-            <h3>Trailers</h3>
-          </div>
-          <div class="trailer-grid" id="trailers"></div>
-        </section>
+        <div class="kit-grid">
+          <article class="panel logo-panel">
+            <div class="panel-head">
+              <h3>Logo</h3>
+              <div class="chips">
+                <span class="chip">Transparent</span>
+                <span class="chip">PNG</span>
+              </div>
+            </div>
+            <div class="checker stage">
+              <img id="logo-img" alt="Game logo" />
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-soft" id="download-logo" type="button">Download logo</button>
+            </div>
+          </article>
 
-        <section class="section">
-          <div class="section-head">
-            <h3>Page art</h3>
+          <article class="panel info-panel">
+            <div class="panel-head">
+              <h3>Store info card</h3>
+            </div>
+            <div class="info-card" id="info-card">
+              <img id="info-header" class="info-header" alt="" />
+              <div class="info-body">
+                <p id="info-desc"></p>
+                <dl class="info-meta" id="info-meta"></dl>
+              </div>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-soft" id="download-info" type="button">Download info card</button>
+              <button class="btn btn-ghost" id="copy-info" type="button">Copy text</button>
+            </div>
+          </article>
+
+          <article class="panel price-panel">
+            <div class="panel-head">
+              <h3>Price tag</h3>
+            </div>
+            <div class="price-tag" id="price-tag">
+              <div class="price-tag-logo">
+                <img id="price-logo" alt="" />
+              </div>
+              <div class="price-tag-copy">
+                <span class="price-label">Steam</span>
+                <strong id="price-amount">—</strong>
+                <span class="price-was" id="price-was" hidden></span>
+              </div>
+            </div>
+            <div class="panel-actions">
+              <button class="btn btn-soft" id="download-price" type="button">Download price tag</button>
+              <label class="check">
+                <input id="price-bg" type="checkbox" checked />
+                Background
+              </label>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel cover-panel">
+          <div class="panel-head">
+            <h3>Cover &amp; case</h3>
+            <div class="seg" id="case-mode" role="tablist" aria-label="Case view">
+              <button type="button" class="seg-btn active" data-mode="front">Front</button>
+              <button type="button" class="seg-btn" data-mode="angled">Angled</button>
+              <button type="button" class="seg-btn" data-mode="steam">Steam case</button>
+            </div>
+          </div>
+          <div class="cover-stage">
+            <div class="cover-flat">
+              <img id="cover-img" alt="Cover art" />
+            </div>
+            <div class="case-wrap" id="case-wrap" data-mode="front">
+              <canvas id="case-canvas" width="720" height="900" aria-label="Case mockup"></canvas>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn btn-soft" id="download-cover" type="button">Download cover art</button>
+            <button class="btn btn-soft" id="download-case" type="button">Download case PNG</button>
+          </div>
+        </article>
+
+        <article class="panel trailers-panel">
+          <div class="panel-head">
+            <h3>Trailers</h3>
+            <span class="chip accent">MP4 · best quality</span>
+          </div>
+          <div class="trailer-list" id="trailers"></div>
+        </article>
+
+        <article class="panel art-panel">
+          <div class="panel-head">
+            <h3>More page art</h3>
           </div>
           <div class="asset-grid" id="art-grid"></div>
-        </section>
+        </article>
       </section>
     </main>
 
@@ -105,9 +188,7 @@
         <div class="modal-head">
           <h3 id="viewer-title">Asset</h3>
           <div class="modal-actions">
-            <button class="btn btn-ghost btn-download" id="viewer-download" type="button">
-              Download
-            </button>
+            <button class="btn btn-soft" id="viewer-download" type="button">Download</button>
             <button class="btn btn-ghost" id="viewer-close" type="button">Close</button>
           </div>
         </div>
