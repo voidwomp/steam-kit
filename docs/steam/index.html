@@ -6,7 +6,7 @@
     <title>Steam Kit — Editing Kit</title>
     <meta
       name="description"
-      content="Search Steam instantly and download logos, covers, case mockups, price tags, store cards, and trailers."
+      content="Search Steam instantly and download logos, covers, price tags, store cards, and trailers."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,8 +57,7 @@
       <header class="hero">
         <h1>Find a game. Get the editing kit.</h1>
         <p>
-          Logo, cover art and case mockup, the store info card, and trailers — ready to drop into
-          your timeline.
+          Logo, cover art, the store info card, and trailers — ready to drop into your timeline.
         </p>
       </header>
 
@@ -112,21 +111,72 @@
         </div>
 
         <div class="kit-grid">
-          <article class="panel logo-panel">
-            <div class="panel-head">
-              <h3>Logo</h3>
-              <div class="chips">
-                <span class="chip accent">Transparent</span>
-                <span class="chip">PNG</span>
+          <div class="kit-side">
+            <article class="panel logo-panel">
+              <div class="panel-head">
+                <h3>Logo</h3>
+                <div class="chips">
+                  <span class="chip accent">Transparent</span>
+                  <span class="chip">PNG</span>
+                </div>
               </div>
-            </div>
-            <div class="checker stage stage-logo">
-              <img id="logo-img" alt="Game logo" />
-            </div>
-            <div class="panel-actions">
-              <button class="btn btn-soft" id="download-logo" type="button">Download logo</button>
-            </div>
-          </article>
+              <div class="checker stage stage-logo">
+                <img id="logo-img" alt="Game logo" />
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn-soft" id="download-logo" type="button">Download logo</button>
+              </div>
+            </article>
+
+            <article class="panel price-panel">
+              <div class="panel-head">
+                <h3>Price tag</h3>
+                <div class="seg" id="price-style" role="tablist" aria-label="Price tag style">
+                  <button type="button" class="seg-btn active" data-style="custom">Custom</button>
+                  <button type="button" class="seg-btn" data-style="steam">Steam</button>
+                </div>
+              </div>
+
+              <div class="price-tag" id="price-tag" data-style="custom">
+                <div class="price-tag-logo">
+                  <img id="price-logo" alt="" />
+                </div>
+                <div class="price-tag-copy">
+                  <span class="price-label">Steam</span>
+                  <strong id="price-amount">—</strong>
+                  <span class="price-was" id="price-was" hidden></span>
+                </div>
+              </div>
+
+              <div class="steam-price-wrap" id="steam-price-wrap" data-style="steam" hidden>
+                <div class="steam-buy" id="steam-buy">
+                  <div class="steam-buy-price" id="steam-buy-price">—</div>
+                  <button class="steam-buy-btn" type="button" tabindex="-1">Add to Cart</button>
+                </div>
+              </div>
+
+              <div class="panel-actions">
+                <button class="btn btn-soft" id="download-price" type="button">Download price tag</button>
+                <label class="check" id="price-bg-label">
+                  <input id="price-bg" type="checkbox" checked />
+                  Background
+                </label>
+              </div>
+            </article>
+
+            <article class="panel cover-panel">
+              <div class="panel-head">
+                <h3>Cover art</h3>
+                <span class="chip">JPG</span>
+              </div>
+              <div class="cover-stage">
+                <img id="cover-img" alt="Cover art" />
+              </div>
+              <div class="panel-actions">
+                <button class="btn btn-soft" id="download-cover" type="button">Download cover art</button>
+              </div>
+            </article>
+          </div>
 
           <article class="panel info-panel">
             <div class="panel-head">
@@ -162,66 +212,7 @@
               <button class="btn btn-ghost" id="copy-info" type="button">Copy text</button>
             </div>
           </article>
-
-          <article class="panel price-panel">
-            <div class="panel-head">
-              <h3>Price tag</h3>
-              <div class="seg" id="price-style" role="tablist" aria-label="Price tag style">
-                <button type="button" class="seg-btn active" data-style="custom">Custom</button>
-                <button type="button" class="seg-btn" data-style="steam">Steam</button>
-              </div>
-            </div>
-
-            <div class="price-tag" id="price-tag" data-style="custom">
-              <div class="price-tag-logo">
-                <img id="price-logo" alt="" />
-              </div>
-              <div class="price-tag-copy">
-                <span class="price-label">Steam</span>
-                <strong id="price-amount">—</strong>
-                <span class="price-was" id="price-was" hidden></span>
-              </div>
-            </div>
-
-            <div class="steam-price-wrap" id="steam-price-wrap" data-style="steam" hidden>
-              <div class="steam-buy" id="steam-buy">
-                <div class="steam-buy-price" id="steam-buy-price">—</div>
-                <button class="steam-buy-btn" type="button" tabindex="-1">Add to Cart</button>
-              </div>
-            </div>
-
-            <div class="panel-actions">
-              <button class="btn btn-soft" id="download-price" type="button">Download price tag</button>
-              <label class="check" id="price-bg-label">
-                <input id="price-bg" type="checkbox" checked />
-                Background
-              </label>
-            </div>
-          </article>
         </div>
-
-        <article class="panel cover-panel">
-          <div class="panel-head">
-            <h3>Cover &amp; case</h3>
-            <div class="seg" id="case-mode" role="tablist" aria-label="Case view">
-              <button type="button" class="seg-btn active" data-mode="front">Front</button>
-              <button type="button" class="seg-btn" data-mode="angled">Angled</button>
-              <button type="button" class="seg-btn" data-mode="steam">Steam case</button>
-            </div>
-          </div>
-          <div class="cover-stage">
-            <div class="cover-flat">
-              <img id="cover-img" alt="Cover art" />
-            </div>
-            <div class="case-wrap" id="case-wrap" data-mode="front">
-              <canvas id="case-canvas" width="720" height="900" aria-label="Case mockup"></canvas>
-            </div>
-          </div>
-          <div class="panel-actions">
-            <button class="btn btn-soft" id="download-cover" type="button">Download cover art</button>
-            <button class="btn btn-soft" id="download-case" type="button">Download case PNG</button>
-          </div>
-        </article>
 
         <article class="panel trailers-panel">
           <div class="panel-head">

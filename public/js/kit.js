@@ -35,8 +35,6 @@ const els = {
   priceBg: document.getElementById("price-bg"),
   priceBgLabel: document.getElementById("price-bg-label"),
   coverImg: document.getElementById("cover-img"),
-  caseCanvas: document.getElementById("case-canvas"),
-  caseMode: document.getElementById("case-mode"),
   trailers: document.getElementById("trailers"),
   artGrid: document.getElementById("art-grid"),
   downloadLogo: document.getElementById("download-logo"),
@@ -44,7 +42,6 @@ const els = {
   copyInfo: document.getElementById("copy-info"),
   downloadPrice: document.getElementById("download-price"),
   downloadCover: document.getElementById("download-cover"),
-  downloadCase: document.getElementById("download-case"),
   viewer: document.getElementById("viewer"),
   viewerTitle: document.getElementById("viewer-title"),
   viewerBody: document.getElementById("viewer-body"),
@@ -63,10 +60,8 @@ const state = {
   current: null,
   coverUrl: "",
   logoUrl: "",
-  caseMode: "front",
   infoStyle: "custom",
   priceStyle: "custom",
-  coverImage: null,
   assets: [],
   viewerAsset: null,
 };
@@ -333,10 +328,29 @@ function reviewLabel(data) {
   return `${rec.toLocaleString()} reviews`;
 }
 
+function reviewSentiment(summary) {
+  const raw = String(summary?.sentiment || summary?.score_desc || "").toLowerCase();
+  if (raw.includes("negative")) return "negative";
+  if (raw.includes("mixed")) return "mixed";
+  if (raw.includes("positive")) return "positive";
+  return "positive";
+}
+
+function reviewColor(sentiment) {
+  if (sentiment === "negative") return "#c35c2c";
+  if (sentiment === "mixed") return "#b9a404";
+  return "#66c0f4";
+}
+
 function steamReviewLine(summary) {
   if (!summary?.score_desc) return "—";
   const count = summary.total ? ` (${summary.total.toLocaleString()})` : "";
-  return { label: summary.score_desc, count, html: `${summary.score_desc}${count}` };
+  return {
+    label: summary.score_desc,
+    count,
+    sentiment: reviewSentiment(summary),
+    html: `${summary.score_desc}${count}`,
+  };
 }
 
 function priceText(data) {
@@ -412,11 +426,11 @@ function renderSteamInfo(data, headerUrl) {
   const recentHtml =
     recent === "—"
       ? "—"
-      : `<span class="linkish">${escapeHtml(recent.label)}</span>${escapeHtml(recent.count)}`;
+      : `<span class="steam-review ${recent.sentiment}">${escapeHtml(recent.label)}</span><span class="steam-review-count">${escapeHtml(recent.count)}</span>`;
   const allHtml =
     all === "—"
       ? "—"
-      : `<span class="linkish">${escapeHtml(all.label)}</span>${escapeHtml(all.count)}`;
+      : `<span class="steam-review ${all.sentiment}">${escapeHtml(all.label)}</span><span class="steam-review-count">${escapeHtml(all.count)}</span>`;
 
   els.steamInfoRows.innerHTML = [
     row(recentLabel, recentHtml),
@@ -480,72 +494,6 @@ function collectArt(appId, data) {
   });
 }
 
-function drawCase(mode = state.caseMode) {
-  const canvas = els.caseCanvas;
-  const ctx = canvas.getCtx ? canvas.getCtx() : canvas.getContext("2d");
-  const img = state.coverImage;
-  const w = canvas.width;
-  const h = canvas.height;
-  ctx.clearRect(0, 0, w, h);
-
-  if (!img) {
-    ctx.fillStyle = "#1a1f29";
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = "#667086";
-    ctx.font = "28px Plus Jakarta Sans, sans-serif";
-    ctx.fillText("Cover loading…", 48, h / 2);
-    return;
-  }
-
-  if (mode === "front") {
-    const caseX = 110;
-    const caseY = 40;
-    const caseW = 500;
-    const caseH = 820;
-    roundRect(ctx, caseX, caseY, caseW, caseH, 18, "#0a0a0a");
-    roundRect(ctx, caseX + 18, caseY + 18, caseW - 36, caseH - 36, 10, "#111");
-    ctx.save();
-    roundedClip(ctx, caseX + 28, caseY + 28, caseW - 56, caseH - 56, 8);
-    ctx.drawImage(img, caseX + 28, caseY + 28, caseW - 56, caseH - 56);
-    ctx.restore();
-    return;
-  }
-
-  if (mode === "angled") {
-    ctx.save();
-    ctx.translate(90, 70);
-    ctx.transform(1, 0.02, -0.28, 1, 0, 0);
-    roundRect(ctx, 0, 0, 470, 760, 16, "#090909");
-    roundRect(ctx, 16, 16, 438, 728, 10, "#151515");
-    ctx.save();
-    roundedClip(ctx, 26, 26, 418, 708, 8);
-    ctx.drawImage(img, 26, 26, 418, 708);
-    ctx.restore();
-    ctx.fillStyle = "rgba(255,255,255,0.05)";
-    ctx.fillRect(0, 0, 40, 760);
-    ctx.restore();
-    return;
-  }
-
-  // Steam-style case: thicker spine + slight perspective.
-  ctx.save();
-  ctx.translate(70, 50);
-  ctx.transform(1, 0.015, -0.18, 1, 0, 0);
-  roundRect(ctx, 0, 0, 520, 800, 14, "#050505");
-  // spine
-  ctx.fillStyle = "#101010";
-  ctx.fillRect(0, 0, 58, 800);
-  ctx.fillStyle = "rgba(255,255,255,0.06)";
-  ctx.fillRect(52, 0, 6, 800);
-  ctx.save();
-  roundedClip(ctx, 70, 24, 426, 752, 8);
-  ctx.drawImage(img, 70, 24, 426, 752);
-  ctx.restore();
-  ctx.fillStyle = "rgba(255,255,255,0.04)";
-  ctx.fillRect(70, 24, 426, 40);
-  ctx.restore();
-}
-
 function roundRect(ctx, x, y, w, h, r, fill) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -556,17 +504,6 @@ function roundRect(ctx, x, y, w, h, r, fill) {
   ctx.closePath();
   ctx.fillStyle = fill;
   ctx.fill();
-}
-
-function roundedClip(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-  ctx.clip();
 }
 
 function renderTrailers(data, appName) {
@@ -688,17 +625,6 @@ async function renderKit(appId, data) {
 
   renderTrailers(data, data.name);
   renderArt(assets);
-
-  try {
-    state.coverImage = await loadImage(coverUrl);
-  } catch {
-    try {
-      state.coverImage = await loadImage(normalizeAssetUrl(data.header_image));
-    } catch {
-      state.coverImage = null;
-    }
-  }
-  drawCase(state.caseMode);
 }
 
 async function loadGame(appId) {
@@ -799,16 +725,6 @@ async function downloadLogo() {
 async function downloadCover() {
   if (!state.coverUrl) return;
   await downloadUrl(state.coverUrl, `${slugify(els.gameTitle.textContent)}-cover.jpg`);
-}
-
-async function downloadCasePng() {
-  drawCase(state.caseMode);
-  const blob = await new Promise((resolve) => els.caseCanvas.toBlob(resolve, "image/png"));
-  if (!blob) {
-    showError("Could not export case mockup. The cover may be blocked by CORS.");
-    return;
-  }
-  await downloadBlob(blob, `${slugify(els.gameTitle.textContent)}-case-${state.caseMode}.png`);
 }
 
 async function downloadCustomPriceTag() {
@@ -986,11 +902,21 @@ async function downloadSteamInfoCard() {
   const tags = collectSteamTags(data);
 
   const rows = [
-    [recentLabel, recent === "—" ? "—" : `${recent.label}${recent.count}`],
-    [allLabel, all === "—" ? "—" : `${all.label}${all.count}`],
-    ["RELEASE DATE", formatDate(data.release_date)],
-    ["DEVELOPER", (data.developers || []).join(", ") || "—"],
-    ["PUBLISHER", (data.publishers || []).join(", ") || "—"],
+    [
+      recentLabel,
+      recent === "—"
+        ? { text: "—", color: "#acb2b8" }
+        : { text: recent.label, count: recent.count, color: reviewColor(recent.sentiment) },
+    ],
+    [
+      allLabel,
+      all === "—"
+        ? { text: "—" , color: "#acb2b8" }
+        : { text: all.label, count: all.count, color: reviewColor(all.sentiment) },
+    ],
+    ["RELEASE DATE", { text: formatDate(data.release_date), color: "#acb2b8" }],
+    ["DEVELOPER", { text: (data.developers || []).join(", ") || "—", color: "#67c1f5", link: true }],
+    ["PUBLISHER", { text: (data.publishers || []).join(", ") || "—", color: "#67c1f5", link: true }],
   ];
 
   // Measure body height.
@@ -1016,19 +942,13 @@ async function downloadSteamInfoCard() {
     ctx.fillStyle = "#8f98a0";
     ctx.font = `400 18px ${font}`;
     ctx.fillText(label, 28, y);
-    const isLink = label.includes("REVIEW") || label === "DEVELOPER" || label === "PUBLISHER";
-    if (isLink && value !== "—") {
-      const score = value.match(/^([^()]+)/)?.[1]?.trim() || value;
-      const rest = value.slice(score.length);
-      ctx.fillStyle = "#67c1f5";
-      ctx.font = `400 22px ${font}`;
-      ctx.fillText(score, 250, y);
+    ctx.font = `400 22px ${font}`;
+    ctx.fillStyle = value.color || "#acb2b8";
+    ctx.fillText(value.text, 250, y);
+    if (value.count) {
+      const scoreW = ctx.measureText(value.text).width;
       ctx.fillStyle = "#acb2b8";
-      ctx.fillText(rest, 250 + ctx.measureText(score).width, y);
-    } else {
-      ctx.fillStyle = "#acb2b8";
-      ctx.font = `400 22px ${font}`;
-      ctx.fillText(value, 250, y);
+      ctx.fillText(value.count, 250 + scoreW, y);
     }
     y += 30;
   }
@@ -1188,16 +1108,6 @@ els.currency.addEventListener("change", () => {
   if (state.selectedAppId) loadGame(state.selectedAppId);
 });
 
-els.caseMode.addEventListener("click", (event) => {
-  const btn = event.target.closest(".seg-btn");
-  if (!btn) return;
-  state.caseMode = btn.dataset.mode;
-  for (const el of els.caseMode.querySelectorAll(".seg-btn")) {
-    el.classList.toggle("active", el === btn);
-  }
-  drawCase(state.caseMode);
-});
-
 els.infoStyle.addEventListener("click", (event) => {
   const btn = event.target.closest(".seg-btn");
   if (!btn) return;
@@ -1212,7 +1122,6 @@ els.priceStyle.addEventListener("click", (event) => {
 
 els.downloadLogo.addEventListener("click", downloadLogo);
 els.downloadCover.addEventListener("click", downloadCover);
-els.downloadCase.addEventListener("click", downloadCasePng);
 els.downloadPrice.addEventListener("click", downloadPriceTag);
 els.downloadInfo.addEventListener("click", downloadInfoCard);
 els.copyInfo.addEventListener("click", copyInfoText);

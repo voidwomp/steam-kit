@@ -48,30 +48,40 @@ function parseStorePage(html) {
     all: { score_desc: "", total: 0, label: "All Reviews" },
   };
 
+  const sentimentFromClass = (cls) => {
+    const lower = String(cls || "").toLowerCase();
+    if (lower.includes("negative")) return "negative";
+    if (lower.includes("mixed")) return "mixed";
+    if (lower.includes("positive")) return "positive";
+    return "";
+  };
+
   const rowRe =
-    /user_reviews_summary_row[\s\S]*?<div class="subtitle column[^"]*">\s*([^<:]+)\s*:?\s*<\/div>[\s\S]*?<span class="game_review_summary[^>]*>\s*([^<]+)\s*<\/span>[\s\S]*?\(([\d,%\s.of]+)\)/gi;
+    /user_reviews_summary_row[\s\S]*?<div class="subtitle column[^"]*">\s*([^<:]+)\s*:?\s*<\/div>[\s\S]*?<span class="game_review_summary\s*([^"]*)"[^>]*>\s*([^<]+)\s*<\/span>[\s\S]*?\(([\d,%\s.of]+)\)/gi;
 
   let match;
   while ((match = rowRe.exec(html))) {
     const label = decodeEntities(match[1]).replace(/:$/, "").trim();
-    const score = decodeEntities(match[2]);
-    const total = parseCount(match[3]);
+    const sentiment = sentimentFromClass(match[2]);
+    const score = decodeEntities(match[3]);
+    const total = parseCount(match[4]);
     const lower = label.toLowerCase();
+    const entry = { score_desc: score, total, sentiment, label: "All Reviews" };
     if (lower.includes("recent")) {
-      reviews.recent = { score_desc: score, total, label: "Recent Reviews" };
+      reviews.recent = { ...entry, label: "Recent Reviews" };
     } else if (lower.includes("review")) {
       // Keep the first desktop summary; avoid overwriting with responsive duplicates.
       if (!reviews.all.score_desc) {
         reviews.all = {
-          score_desc: score,
-          total,
+          ...entry,
           label: lower.includes("english") ? "English Reviews" : "All Reviews",
         };
       } else if (lower.includes("all") && !reviews.all.label.toLowerCase().includes("english")) {
-        reviews.all = { score_desc: score, total, label: "All Reviews" };
+        reviews.all = { ...entry, label: "All Reviews" };
       } else if (reviews.all.total < total) {
         reviews.all.total = total;
         if (!reviews.all.score_desc) reviews.all.score_desc = score;
+        if (!reviews.all.sentiment) reviews.all.sentiment = sentiment;
       }
     }
   }
