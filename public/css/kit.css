@@ -362,32 +362,16 @@ a {
   letter-spacing: -0.03em;
 }
 
-.kit-top,
-.kit-main {
+.kit-grid {
   display: grid;
+  grid-template-columns: 0.9fr 1.2fr 0.9fr;
   gap: 12px;
   margin-bottom: 12px;
   align-items: start;
 }
 
-.kit-top {
-  grid-template-columns: 1fr 1fr;
-}
-
-.kit-main {
-  grid-template-columns: minmax(300px, 460px) minmax(180px, 240px);
-  justify-content: start;
-}
-
-.info-panel {
-  width: 100%;
-  max-width: 460px;
-}
-
-.info-card,
-.steam-info-card {
-  width: 100%;
-  max-width: 460px;
+.cover-panel {
+  margin-bottom: 12px;
 }
 
 .panel {
@@ -1010,8 +994,7 @@ a {
 }
 
 @media (max-width: 980px) {
-  .kit-top,
-  .kit-main {
+  .kit-grid {
     grid-template-columns: 1fr;
   }
 }
